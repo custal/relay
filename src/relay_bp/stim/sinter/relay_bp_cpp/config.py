@@ -1,0 +1,13 @@
+# Default RelayBp parameters
+# Default BP parameters
+DEFAULT_RELAYBP_MAX_LEGS = 1
+DEFAULT_RELAYBP_MAX_SOLS = 1
+DEFAULT_RELAYBP_MAX_ITERS_PER_LEG = None
+DEFAULT_RELAYBP_MEM_STREN_PER_LEG = None # Constructed at initialisation based on bit count
+DEFAULT_RELAYBP_AUTO_GEN_MEMS = None
+DEFAULT_RELAYBP_IBM_IMP = False
+DEFAULT_RELAYBP_MAX_BP_ITERS = 1000 # This attribute is deprecated in relay bp
+DEFAULT_RELAYBP_BP_METHOD = "ms"
+DEFAULT_RELAYBP_MS_SCALING_FACTOR = 1.0
+DEFAULT_RELAYBP_SCHEDULE = "parallel"
+

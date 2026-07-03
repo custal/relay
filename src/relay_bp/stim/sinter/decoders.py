@@ -18,6 +18,7 @@ import numpy as np
 import stim
 
 import relay_bp
+from .relay_bp_cpp import SinterDecoder_RELAYBP_CPP
 
 from .check_matrices import CheckMatrices
 
@@ -325,4 +326,5 @@ def sinter_decoders(**decoder_kwargs: dict) -> dict[str, Decoder]:
         "relay-bp": SinterDecoder_RelayBP(**decoder_kwargs),  # type: ignore
         "mem-bp": SinterDecoder_MemBP(**membp_config),  # type: ignore
         "msl-bp": SinterDecoder_MSLBP(**msl_config),  # type: ignore
+        "relay-bp-cpp": SinterDecoder_RELAYBP_CPP()
     }

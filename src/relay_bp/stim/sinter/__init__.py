@@ -18,3 +18,4 @@ from .decoders import (
     SinterDecoder_RelayBP,
     sinter_decoders,
 )
+from .relay_bp_cpp import SinterDecoder_RELAYBP_CPP

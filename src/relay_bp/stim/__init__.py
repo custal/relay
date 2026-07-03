@@ -18,5 +18,6 @@ from .sinter import (
     SinterDecoder_MemBP,
     SinterDecoder_MSLBP,
     SinterDecoder_RelayBP,
+    SinterDecoder_RELAYBP_CPP,
     sinter_decoders,
 )
