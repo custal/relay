@@ -24,11 +24,12 @@ export OMP_NUM_THREADS=1
 nodes=($(scontrol show hostnames $SLURM_JOB_NODELIST))
 
 #? --- RUN --------------------------------------------------------------------
-for i in 0 3; do
+for i in {0..3}; do
     echo "Launching task_id=$i on node ${nodes[$i]}"
     srun --nodes=1 --ntasks=1 --nodelist="${nodes[$i]}" --exclusive \
          --cpu-bind=cores \
-         python3 /home/ucaprco/Scratch/code/relay/examples/check_cpp_consistency.py --tid $i &
+         python3 /home/ucaprco/Scratch/code/relay/examples/check_cpp_consistency.py -tid $i \
+         > /home/ucaprco/Scratch/code/relay/examples/slurm/output-${SLURM_JOB_ID}_${i}.out 2>&1 &
 
 done
 

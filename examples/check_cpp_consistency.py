@@ -4,7 +4,7 @@ import numpy as np
 
 import sys
 from pathlib import Path
-sys.path.append(str(Path("../tests").resolve()))
+sys.path.append(str(Path(__file__).parents[1] / "tests"))
 from testdata import filter_detectors_by_basis, get_test_circuit
 
 import sinter
@@ -116,7 +116,7 @@ if __name__ == "__main__":
                 if not XYZ:
                     circuit = filter_detectors_by_basis(circuit, basis)
                 dem = circuit.detector_error_model()
-                for decoder in decoders.keys:
+                for decoder in decoders.keys():
                     yield sinter.Task(
                         circuit=circuit,
                         detector_error_model=dem,
@@ -135,7 +135,7 @@ if __name__ == "__main__":
                     )
 
     # Collect the samples (takes a few minutes).
-    save_file = f"data/consistency_check_task{taskid}.csv" if save_load else None
+    save_file = str(Path(__file__).parent / f"data/consistency_check_task{taskid}.csv") if save_load else None
     samples = sinter.collect(
             tasks=generate_sinter_tasks(),
             num_workers=num_workers,
